@@ -143,6 +143,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     com.android.hardware.contexthub
 
+# Display
+PRODUCT_COPY_FILES += $(call find-copy-subdir-files,*.xml,$(LOCAL_PATH)/configs/display,$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig)
+
 # DRM
 PRODUCT_PACKAGES += \
     android.hardware.drm@1.3.vendor \
