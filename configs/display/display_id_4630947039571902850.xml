@@ -36,6 +36,18 @@ SPDX-License-Identifier: BSD-3-Clause-Clear
 -->
 
 <displayConfiguration>
+  <densityMapping>
+    <density>
+      <height>2402</height>
+      <width>1080</width>
+      <density>420</density>
+    </density>
+    <density>
+      <height>2670</height>
+      <width>1200</width>
+      <density>467</density>
+    </density>
+  </densityMapping>
   <screenBrightnessMap interpolation="linear">
     <point>
       <value>0.0000</value>

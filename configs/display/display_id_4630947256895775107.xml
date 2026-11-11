@@ -2,6 +2,18 @@
 
 <!-- MIUI ADD: DMS_BrightnessEnhance-->
 <displayConfiguration>
+    <densityMapping>
+        <density>
+            <height>2402</height>
+            <width>1080</width>
+            <density>420</density>
+        </density>
+        <density>
+            <height>2670</height>
+            <width>1200</width>
+            <density>467</density>
+        </density>
+    </densityMapping>
     <!-- Global Brightness-Nit mapping -->
     <screenBrightnessMap>
         <point>
