@@ -22,7 +22,7 @@ import android.util.Log;
 public class DcDimmingService extends Service {
 
     private static final String TAG = "XiaomiPartsDcDimmingService";
-    private static final String DC_DIMMING_STATE = "dc_dimming_state";
+    static final String DC_DIMMING_STATE = "dc_dimming_state";
     private static final boolean DEBUG = true;
 
     private boolean mIsDcDimmingEnabled;
