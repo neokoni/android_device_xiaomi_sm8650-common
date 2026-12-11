@@ -62,7 +62,16 @@ blob_fixups: blob_fixups_user_type = {
         ),
     'vendor/etc/init/hw/init.qcom.rc': blob_fixup()
         .regex_replace(r'(?m)^    #Create PERFD deamon related dirs\n(?:^    [^\n]*/data/vendor/perfd[^\n]*\n)+\n', '')
-        .regex_replace(r'(?m)^    #Create IOP  deamon related dirs\n^    mkdir /data/vendor/iop[^\n]*\n\n', ''),
+        .regex_replace(r'(?m)^    #Create IOP  deamon related dirs\n^    mkdir /data/vendor/iop[^\n]*\n\n', '')
+        .regex_replace(
+            r'(?m)^on property:persist\.sys\.miui_resolution=\*\n'
+            r'    setprop vendor\.display\.mixer_resolution \$\{persist\.sys\.miui_resolution\}\n\n',
+            '',
+        )
+        .regex_replace(
+            r'(?m)^    setprop vendor\.display\.mixer_resolution \$\{persist\.sys\.miui_resolution\}\n',
+            '',
+        ),
     'vendor/etc/public.libraries.txt': blob_fixup()
         .regex_replace(r'(?m)^libqti-perfd-client\.so\n', ''),
     'vendor/etc/audio/sku_pineapple/audio_policy_configuration.xml': blob_fixup()
