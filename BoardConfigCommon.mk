@@ -69,6 +69,7 @@ TARGET_FS_CONFIG_GEN := $(COMMON_PATH)/configs/config.fs
 
 # Display
 TARGET_SCREEN_DENSITY := 480
+TARGET_USES_VULKAN := true
 
 # Init
 TARGET_RECOVERY_DEVICE_MODULES := libinit_xiaomi_8650
