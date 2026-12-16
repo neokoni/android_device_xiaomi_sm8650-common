@@ -107,8 +107,10 @@ TARGET_NEEDS_DTBOIMAGE := true
 
 TARGET_KERNEL_SOURCE := kernel/xiaomi/sm8650
 TARGET_KERNEL_CLANG_VERSION := r487747c
-TARGET_KERNEL_CONFIG := gki_defconfig vendor/pineapple_GKI.config
-TARGET_KERNEL_CONFIG_EXT += $(COMMON_PATH)/configs/kernel/oss.config
+TARGET_KERNEL_CONFIG := \
+    gki_defconfig \
+    vendor/pineapple_GKI.config \
+    vendor/xiaomi_sm8650_GKI.config
 MERGE_ALL_KERNEL_CONFIGS_AT_ONCE := true
 TARGET_KERNEL_ADDITIONAL_FLAGS += TARGET_BOARD_PLATFORM=$(TARGET_BOARD_PLATFORM)
 TARGET_MERGE_DTBS_WILDCARD := pineapple*-$(notdir $(DEVICE_PATH))
