@@ -140,6 +140,7 @@ TARGET_KERNEL_EXT_MODULES := \
     qcom/opensource/dsp-kernel \
     qcom/opensource/eva-kernel \
     qcom/opensource/video-driver \
+    xiaomi/mi-perf:kbuild \
     qcom/opensource/graphics-kernel \
     qcom/opensource/wlan/platform \
     qcom/opensource/wlan/qcacld-3.0/.kiwi_v2 \
