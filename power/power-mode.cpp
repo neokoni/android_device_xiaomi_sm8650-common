@@ -7,6 +7,7 @@
 #include <aidl/android/hardware/power/BnPower.h>
 #include <android-base/file.h>
 #include <android-base/logging.h>
+#include <android-base/properties.h>
 #include <sys/ioctl.h>
 
 #define COMMON_DATA_CMD 0
@@ -36,8 +37,15 @@ namespace aidl::google::hardware::power::impl::pixel {
 
 using ::aidl::android::hardware::power::Mode;
 
+static bool lightNotifierEnabled() {
+    static const bool enabled = ::android::base::GetBoolProperty(
+            "ro.vendor.lightnotifier.enabled", false);
+    return enabled;
+}
+
 bool isDeviceSpecificModeSupported(Mode type, bool* _aidl_return) {
     switch (type) {
+        case Mode::INTERACTIVE:
         case Mode::DOUBLE_TAP_TO_WAKE:
             *_aidl_return = true;
             return true;
@@ -48,6 +56,13 @@ bool isDeviceSpecificModeSupported(Mode type, bool* _aidl_return) {
 
 bool setDeviceSpecificMode(Mode type, bool enabled) {
     switch (type) {
+        case Mode::INTERACTIVE: {
+            if (lightNotifierEnabled() &&
+                !::android::base::SetProperty("vendor.lightnotifier.interactive", enabled ? "1" : "0")) {
+                LOG(ERROR) << "Failed to publish LightNotifier interactive state";
+            }
+            return false;
+        }
         case Mode::DOUBLE_TAP_TO_WAKE: {
             int fd = open(TOUCH_DEV_PATH, O_RDWR);
             common_data_t data = {
