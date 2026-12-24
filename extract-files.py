@@ -47,6 +47,17 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    'odm/etc/audio/sku_pineapple_qssi/audio_policy_configuration.xml': blob_fixup()
+        .regex_replace(
+            r'(?m)^([ \t]*encodedFormats="[^"\n]*?) AUDIO_FORMAT_LHDC\b',
+            r'\1',
+        ),
+    'odm/etc/usecaseKvManager.xml': blob_fixup()
+        .regex_replace(
+            r'(?ms)^[ \t]*<keys_and_values CodecFormat="CODEC_TYPE_LHDC"[^>]*>.*?</keys_and_values>\n',
+            '',
+        )
+        .regex_replace(r',CODEC_TYPE_LHDC\b', ''),
     'vendor/bin/init.kernel.post_boot-pineapple_default_2_3_2_1.sh': blob_fixup()
         # Keep the different frequency floors used by early silicon.
         .regex_replace(
