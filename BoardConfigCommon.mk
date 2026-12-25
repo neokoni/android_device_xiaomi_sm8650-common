@@ -106,7 +106,6 @@ BOARD_USES_QCOM_MERGE_DTBS_SCRIPT := true
 TARGET_NEEDS_DTBOIMAGE := true
 
 TARGET_KERNEL_SOURCE := kernel/xiaomi/sm8650
-TARGET_KERNEL_CLANG_VERSION := r487747c
 TARGET_KERNEL_CONFIG := \
     gki_defconfig \
     vendor/pineapple_GKI.config \
